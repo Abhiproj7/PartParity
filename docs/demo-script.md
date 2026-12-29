@@ -12,9 +12,9 @@ PartParity checks one simple question: are we paying the right price for every p
 
 ### 1. Dashboard
 
-Show total identified opportunity, synthetic spend reviewed, and the three module cards.
+Show total identified opportunity, synthetic spend reviewed, the three module cards, and the action pipeline with top actions.
 
-Say: This is not another spend cube. It focuses on three leaks that plant, procurement, quality, and finance teams can act on.
+Say: This is not another spend cube. It focuses on three leaks that plant, procurement, quality, and finance teams can act on, and every leak already has an owner and a next step.
 
 ### 2. Commodity Parity
 
@@ -22,7 +22,7 @@ Open Commodity page. Show index chart first.
 
 Say: Commodity prices rose and then softened. The question is whether supplier part prices moved fairly in both directions.
 
-Pick the top flagged part. Explain fair price, actual price, gap percent, annual volume, and opportunity.
+Pick the top flagged part. Explain fair price, actual price, gap percent, annual volume, and opportunity. Then click the next action panel to show the price correction action.
 
 ### 3. Plant Parity
 
@@ -40,17 +40,25 @@ Say: The cheapest quote can become expensive after defects, rework, sorting, war
 
 Pick one rank reversal. Explain quoted price, added cost, recovered amount, true cost, and rank change.
 
-### 5. Findings
+### 5. Action Center
 
-Open Findings page.
+Open Action Center. This is the main closing act.
 
-Say: The output is not only charts. It is a ranked action list with evidence, owner discussion points, confidence, and opportunity.
+Say: Knowing the leak is step one. Here is what the team does directly on the platform.
 
-### 6. Data and methodology
+Demo moves, in order:
+1. Filter to one module and open the top action. Show evidence, priority, owner, due window, and target outcome.
+2. Move status from New to Validating, assign an owner, set a due date, tick the first checklist step.
+3. Use the scenario simulator: change expected recovery and coverage, show potential value versus identified opportunity.
+4. Download the evidence pack and copy the supplier discussion brief. Say clearly these are drafts for review, nothing is emailed automatically.
+5. Export the action plan CSV for the filtered list.
+6. Show the savings ledger: identified, validated, agreed expected, realised recorded. Explain finance validation and double counting guardrail.
 
-Open Data page if the team asks what data is needed. Open Methodology if finance or procurement asks how numbers are calculated.
+### 6. Data and methodology questions
 
-Say: Formulas are open to challenge. Client data would need validation and finance sign off before any amount is called savings.
+Data and Methodology are not dashboard pages. If the team asks what data is needed, refer to the data dictionary doc. If finance asks how numbers are calculated, refer to the methodology doc.
+
+Say: Formulas are open to challenge and documented. Client data would need validation and finance sign off before any amount is called savings.
 
 ## Closing ask
 
@@ -60,5 +68,6 @@ Approve the POC direction, then decide the next step: client data pilot, upload 
 
 - Do not call synthetic opportunity as guaranteed savings.
 - Do not imply real client or supplier data is shown.
-- Do not promise ERP integration in the current POC.
+- Do not promise ERP integration or automatic supplier email in the current POC. Briefs and evidence packs are drafts.
+- Workflow state saves in the browser only. Use Reset demo in the Action Center to start clean.
 - Keep language simple. Use examples before formulas.

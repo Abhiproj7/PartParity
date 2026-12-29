@@ -49,9 +49,11 @@ This recreates synthetic CSV files, app JSON data, metadata, and the data dictio
 - /commodity
 - /plant
 - /supplier
-- /findings
-- /data
-- /methodology
+- /actions
+
+Data and Methodology are docs only (docs/data-dictionary.md and docs/methodology.md), not dashboard pages. Old /data, /methodology, and /findings routes return 404.
+
+Action Center demo state (status, owner, notes, checklist) saves in browser localStorage. Use the Reset demo button in the Action Center to clear it.
 
 ## Troubleshooting
 

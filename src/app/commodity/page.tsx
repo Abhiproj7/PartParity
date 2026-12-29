@@ -1,5 +1,6 @@
 import { commodityFindings, commoditySeries } from "@/lib/analytics";
 import { inr, numberIN, pct } from "@/lib/format";
+import Link from "next/link";
 import { Eyebrow, LineChart, PageHead, StatCard } from "@/components/ui";
 
 const families = ["All", "Steel", "Aluminium", "Resin", "Copper"];
@@ -30,6 +31,15 @@ export default async function CommodityPage({ searchParams }: { searchParams: Pr
         <StatCard label="Parts reviewed" value={numberIN(rows.length)} note="Direct parts with material share data." />
         <StatCard label="Flagged parts" value={numberIN(flagged.length)} note="Actual price more than 3% above fair price." />
         <StatCard label="Identified opportunity" value={inr(opportunity)} note="Annualised synthetic opportunity for flagged parts." />
+      </section>
+
+      <section className="section card next-action-panel">
+        <div>
+          <Eyebrow>Next action</Eyebrow>
+          <h2>Turn flagged parts into price correction requests</h2>
+          <p>Open the Action Center to validate material share, download the evidence pack, and copy a price correction brief for the supplier.</p>
+        </div>
+        <Link className="button orange-button" href="/actions?module=Commodity%20Parity">Act on commodity findings</Link>
       </section>
       <section className="section card">
         <Eyebrow>Commodity index movement</Eyebrow>

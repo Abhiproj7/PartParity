@@ -14,6 +14,8 @@ PartParity is a POC dashboard for automotive and manufacturing clients. It check
 
 - Whole synthetic dataset, clearly labelled.
 - Professional Ascentt themed dashboard for internal team and client showcase.
+- Action Center turns findings into owned actions with playbooks, evidence packs, supplier briefs, scenario simulator, and a savings ledger.
+- Data and Methodology are docs only, not dashboard pages.
 - No Docker in this version. Run directly with Node and npm.
 - No client data, secrets, or real supplier names.
 - Identified opportunity is not guaranteed savings.
@@ -54,18 +56,20 @@ The generator uses a fixed seed, so the dataset is repeatable.
 ```text
 src/app/              Dashboard and module pages
 src/components/       Shared UI components
-src/lib/              Types, formatting, analytics engines
+src/lib/              Types, formatting, analytics engines, action workflow logic
 src/data/             Generated synthetic JSON used by the app
 scripts/              Data generation, data dictionary, verification
 data/synthetic/       Generated CSV files and metadata
-docs/                 Architecture, data dictionary, demo script, run guide, update log
-tests/                Analytics formula and finding tests
+docs/                 Architecture, data dictionary, methodology, actionability research, demo script, run guide, update log
+tests/                Analytics formula, finding, and action workflow tests
 ```
 
 ## Documentation
 
 - docs/architecture.md
 - docs/data-dictionary.md
+- docs/methodology.md
+- docs/actionability-research.md
 - docs/demo-script.md
 - docs/run-guide.md
 - docs/update-log.md
@@ -74,4 +78,4 @@ Shareable copies are maintained in the separate PartParity share docs folder pro
 
 ## Future path after POC approval
 
-Add CSV and Excel upload, column mapping, validation, user roles, audit logs, PostgreSQL, FastAPI analytics service if needed, DuckDB for larger analytical workloads, Docker, and deployment automation. Keep client data outside GitHub.
+Add CSV and Excel upload, column mapping, validation, database backed action workflow with user roles and audit logs, PostgreSQL, FastAPI analytics service if needed, DuckDB for larger analytical workloads, Docker, and deployment automation. Keep client data outside GitHub.

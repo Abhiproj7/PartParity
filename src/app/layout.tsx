@@ -12,9 +12,7 @@ const nav = [
   ["Commodity", "/commodity"],
   ["Plant", "/plant"],
   ["Supplier", "/supplier"],
-  ["Findings", "/findings"],
-  ["Data", "/data"],
-  ["Methodology", "/methodology"],
+  ["Action Center", "/actions"],
 ] as const;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

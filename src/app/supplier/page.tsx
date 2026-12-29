@@ -1,5 +1,6 @@
 import { supplierFindings } from "@/lib/analytics";
 import { inr, numberIN } from "@/lib/format";
+import Link from "next/link";
 import { BarList, Eyebrow, PageHead, StatCard } from "@/components/ui";
 
 export default async function SupplierPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
@@ -27,6 +28,15 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
         <StatCard label="Supplier options compared" value={numberIN(all.length)} note="Direct part and supplier combinations with enough volume." />
         <StatCard label="Rank reversal warnings" value={numberIN(reversals.length)} note="Quote rank looks better than true cost rank." />
         <StatCard label="True cost opportunity" value={inr(opportunity)} note="Gap to best true cost option in synthetic data." />
+      </section>
+
+      <section className="section card next-action-panel">
+        <div>
+          <Eyebrow>Next action</Eyebrow>
+          <h2>Turn true cost gaps into SCAR and allocation decisions</h2>
+          <p>Open the Action Center to raise a SCAR, prepare the chargeback claim, simulate a volume shift, and verify quality and freight improvement.</p>
+        </div>
+        <Link className="button orange-button" href="/actions?module=Supplier%20Parity">Act on supplier findings</Link>
       </section>
       <section className="section card">
         <Eyebrow>Main cost drivers</Eyebrow>

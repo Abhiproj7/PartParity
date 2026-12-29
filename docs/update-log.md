@@ -15,10 +15,24 @@
 - Added demo script, run guide, architecture doc, and share docs folder.
 - Added data verification and analytics tests.
 
+## 2026-12-29 v2 actionable workflow
+
+- Manoj feedback: dashboard runs well, but Data and Methodology should not be POC dashboard pages, and the product felt informative rather than directly actionable.
+- Removed Data and Methodology dashboard pages and navigation. Content kept in docs/data-dictionary.md and new docs/methodology.md.
+- Replaced Findings page with Action Center at /actions.
+- Researched actionability patterns (closed loop savings tracking, sourcing pipeline, structured workflows, SCAR and chargeback evidence). See docs/actionability-research.md.
+- Every finding is now an action with stable ID, priority score, effort, feasibility, action type, owner role, due window, target outcome, next steps checklist, evidence pack contents, and savings stage.
+- Interactive workflow with browser localStorage persistence: status stages, owner assignment, due date, notes, checklist, expected recovery, coverage, realised amount, filters, and search.
+- Direct outputs: evidence pack download (text and JSON), supplier discussion brief copy and download, action plan CSV export. Drafts only, no supplier email or ERP write back.
+- Module playbooks for Commodity price correction, Plant benchmark and RFQ, and Supplier SCAR, chargeback, and allocation review.
+- Scenario simulator and savings ledger (identified, validated, agreed expected, realised recorded) with finance validation and double counting guardrails.
+- Home dashboard shows action pipeline and top actions. Module pages link into Action Center with module preselected.
+- Added action workflow tests.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.
-- Findings status workflow and export.
+- Database backed action workflow with approvals and notifications (replacing localStorage).
 - User roles and audit logs.
 - PostgreSQL and file storage.
 - Docker and deployment after POC approval.

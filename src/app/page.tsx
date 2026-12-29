@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { dashboardSummary } from "@/lib/analytics";
+import { buildActions, defaultActionState, pipelineSummary } from "@/lib/actions";
 import { inr, numberIN, pct } from "@/lib/format";
 import { BarList, Eyebrow, ModuleCard, StatCard } from "@/components/ui";
 
 export default function DashboardPage() {
   const s = dashboardSummary();
+  const actions = buildActions();
+  const pipeline = pipelineSummary(actions, {});
   const opportunityRate = s.spendLast12 ? (s.totalOpportunity / s.spendLast12) * 100 : 0;
   return (
     <>
@@ -14,9 +17,9 @@ export default function DashboardPage() {
           <h1>Right price. Every plant. <em>Every supplier.</em></h1>
           <p>
             PartParity checks whether automotive manufacturers are paying a fair price for every part.
-            It compares commodity movement, plant buying prices, and true supplier cost in one clear dashboard.
+            It compares commodity movement, plant buying prices, and true supplier cost, then turns every leak into an owned action with evidence and a next step.
           </p>
-          <p><Link className="button orange-button" href="/findings">View top findings</Link></p>
+          <p><Link className="button orange-button" href="/actions">Open Action Center</Link></p>
         </div>
         <div className="hero-panel">
           <span>Gross identified opportunity in synthetic data</span>
@@ -58,30 +61,39 @@ export default function DashboardPage() {
           <p className="note">Module values are gross identified opportunities. Some overlap is possible, so finance validation is needed before calling any amount savings.</p>
         </article>
         <article className="card dark">
-          <Eyebrow>Demo story</Eyebrow>
-          <h2>Start with the answer, then show proof</h2>
-          <p>Open with total opportunity. Then show one commodity example, one plant example, and one supplier rank reversal. Close with the findings list and next actions.</p>
-          <p><Link className="button orange-button" href="/methodology">See methodology</Link></p>
+          <Eyebrow>From insight to action</Eyebrow>
+          <h2>Knowing the leak is step one</h2>
+          <p>Each finding becomes an action with an owner, due window, evidence pack, supplier brief, and savings stage. Move it from identified to agreed to realised in the Action Center.</p>
+          <p><Link className="button orange-button" href="/actions">Work the actions</Link></p>
         </article>
       </section>
 
       <section className="section">
         <div className="section-head">
-          <div><Eyebrow>Top findings</Eyebrow><h2>First actions to discuss</h2></div>
-          <Link className="button" href="/findings">All findings</Link>
+          <div><Eyebrow>Action pipeline</Eyebrow><h2>Top actions to start now</h2></div>
+          <Link className="button" href="/actions">All actions</Link>
         </div>
+        <p className="note">
+          Pipeline today: {inr(pipeline.identifiedValue)} identified across {numberIN(pipeline.identifiedCount)} actions,
+          {" "}{inr(pipeline.inProgressValue)} in progress, {inr(pipeline.agreedValue)} agreed expected value,
+          {" "}{inr(pipeline.realisedValue)} realised recorded. Open the Action Center to assign owners and move stages.
+        </p>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Module</th><th>Finding</th><th>Evidence</th><th>Opportunity</th></tr></thead>
+            <thead><tr><th>Action</th><th>Owner and status</th><th>Next step</th><th>Opportunity</th><th></th></tr></thead>
             <tbody>
-              {s.findings.slice(0, 6).map((finding) => (
-                <tr key={finding.id}>
-                  <td><span className="pill">{finding.module}</span></td>
-                  <td><strong>{finding.title}</strong><span>{finding.action}</span></td>
-                  <td>{finding.evidence}</td>
-                  <td><strong>{inr(finding.opportunity)}</strong><span>{finding.confidence} confidence</span></td>
-                </tr>
-              ))}
+              {actions.slice(0, 6).map((action) => {
+                const state = defaultActionState(action);
+                return (
+                  <tr key={action.id}>
+                    <td><span className="pill">{action.module}</span><strong>{action.title}</strong><span>{action.id} · {action.priority} priority · {action.actionType}</span></td>
+                    <td><strong>{state.owner}</strong><span>{state.status} · {action.dueWindow}</span></td>
+                    <td>{action.nextSteps[0]}</td>
+                    <td><strong>{inr(action.opportunity)}</strong><span>{action.confidence} confidence</span></td>
+                    <td><Link className="button orange-button" href={`/actions?module=${encodeURIComponent(action.module)}&action=${action.id}`}>Act</Link></td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
