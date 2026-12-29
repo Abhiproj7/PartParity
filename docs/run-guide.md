@@ -1,0 +1,70 @@
+# PartParity Run Guide
+
+Last updated: 2026-12-29
+
+## Requirements
+
+- Node 20 or newer
+- npm
+- No Docker needed for this POC
+
+## Install and run
+
+From the project folder:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Stop the server with Ctrl+C in the terminal.
+
+## Production style check
+
+```bash
+npm run verify:data
+npm test
+npm run typecheck
+npm run build
+npm run start
+```
+
+Open http://localhost:3000.
+
+## Regenerate data
+
+```bash
+npm run generate:data
+npm run generate:docs
+npm run verify:data
+```
+
+This recreates synthetic CSV files, app JSON data, metadata, and the data dictionary. The seed is fixed, so output should stay the same unless generator logic changes.
+
+## Pages to check
+
+- /
+- /commodity
+- /plant
+- /supplier
+- /findings
+- /data
+- /methodology
+
+## Troubleshooting
+
+If port 3000 is busy, run:
+
+```bash
+PORT=3100 npm run dev
+```
+
+Then open http://localhost:3100.
+
+If dependencies look stale, remove node_modules and run npm install again. Do not commit node_modules or .next.
+
+## Sharing docs
+
+Shareable documents are copied to a separate folder during handoff so Manoj can zip and share them without sending the full source code.

@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "PartParity procurement cost intelligence POC with synthetic data",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "partparity",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "generate:data": "node scripts/generate-synthetic-data.mjs",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "verify:data": "node scripts/verify-data.mjs",
+    "generate:docs": "node scripts/generate-data-dictionary.mjs"
+  },
+  "version": "0.1.0"
+}
