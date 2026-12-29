@@ -1,5 +1,6 @@
 import { plantFindings } from "@/lib/analytics";
 import { inr, numberIN, pct } from "@/lib/format";
+import Link from "next/link";
 import { BarList, Eyebrow, PageHead, StatCard } from "@/components/ui";
 
 export default async function PlantPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
@@ -27,6 +28,15 @@ export default async function PlantPage({ searchParams }: { searchParams: Promis
         <StatCard label="MRO items reviewed" value={numberIN(rows.length)} note="Items bought across multiple synthetic plants." />
         <StatCard label="High dispersion items" value={numberIN(flagged.length)} note="Highest plant price more than 12% above lowest." />
         <StatCard label="Excess versus benchmark" value={inr(excess)} note="Last 12 months synthetic excess spend." />
+      </section>
+
+      <section className="section card next-action-panel">
+        <div>
+          <Eyebrow>Next action</Eyebrow>
+          <h2>Turn dispersion into one benchmark rate</h2>
+          <p>Open the Action Center to approve the benchmark, consolidate volume, run an RFQ, and set an approval threshold for above benchmark buying.</p>
+        </div>
+        <Link className="button orange-button" href="/actions?module=Plant%20Parity">Act on plant findings</Link>
       </section>
       <section className="section card">
         <Eyebrow>Top dispersion</Eyebrow>
