@@ -38,6 +38,17 @@
 - Evidence JSON explicitly separates selectedNextSteps and excludedNextSteps. CSV adds selected next steps count and list, with escaping for commas, quotes, and newlines.
 - Added output accuracy tests for partial selection, no selection, evidence outputs, CSV filtering and escaping, defaults, and saved state preservation.
 
+## 2026-12-30 UI motion polish
+
+- Subtle Ascentt themed motion across the dashboard: staggered page entrance, card hover lift with orange top accent, button hover and press transitions, animated navigation underline with active page state, and visible keyboard focus rings.
+- Hero has a slow diagonal line and warm gradient drift with an animated orange base line. Opportunity bars fill in sequence and the commodity chart line draws in.
+- Action Center rows ease in, lift on hover, and show a clearer selected state. The detail panel fades and slides when a different action is selected. Status messages, brief preview, checklist rows, ledger tiles, and form fields have soft transitions.
+- Sticky header is now fully solid white with a soft shadow and orange accent line, so page content no longer shows faintly behind it while scrolling.
+- Added data-scroll-behavior smooth to the root html element to resolve the Next.js smooth scroll warning.
+- All animation respects prefers-reduced-motion: entrance, drift, lift, and smooth scrolling are disabled for users who request reduced motion.
+- Small responsive and density polish for tablet and phone widths, including two column ledger on tablet and a capped scrollable action list on smaller screens.
+- No analytics, formulas, outputs, data, or dashboard pages changed. Data and Methodology remain docs only.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.

@@ -1,6 +1,6 @@
 # PartParity Demo Script
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 Audience: internal team first, client showcase if needed.
 Data note: say clearly at the start that the POC uses synthetic data.
 
@@ -63,6 +63,10 @@ Say: Formulas are open to challenge and documented. Client data would need valid
 ## Closing ask
 
 Approve the POC direction, then decide the next step: client data pilot, upload flow, or deeper module build.
+
+## Presentation polish note
+
+Pages, cards, bars, and the Action Center detail panel move with short, subtle transitions, and the top navigation underlines the current page. The header stays solid while scrolling. If the presenter machine has reduced motion enabled, these animations switch off automatically and the demo still works the same.
 
 ## Guardrails for presenter
 

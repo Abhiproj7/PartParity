@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteNav from "@/components/site-nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,17 +8,9 @@ export const metadata: Metadata = {
   description: "Procurement cost intelligence for manufacturers. Synthetic POC dashboard.",
 };
 
-const nav = [
-  ["Dashboard", "/"],
-  ["Commodity", "/commodity"],
-  ["Plant", "/plant"],
-  ["Supplier", "/supplier"],
-  ["Action Center", "/actions"],
-] as const;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <header className="topbar">
           <Link className="brand" href="/">
@@ -27,9 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="brand-sub"> by Ascentt POC</span>
             </span>
           </Link>
-          <nav className="nav" aria-label="Main navigation">
-            {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-          </nav>
+          <SiteNav />
         </header>
         <main className="page">{children}</main>
         <footer className="footer">
