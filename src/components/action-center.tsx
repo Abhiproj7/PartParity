@@ -8,7 +8,9 @@ import {
   defaultActionState,
   evidencePackJson,
   evidencePackText,
+  normalizeActionStates,
   pipelineSummary,
+  selectedNextSteps,
   scenarioValue,
   supplierBrief,
   type ActionState,
@@ -58,7 +60,7 @@ export default function ActionCenter({
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setStates(JSON.parse(raw) as Record<string, ActionState>);
+      if (raw) setStates(normalizeActionStates(actions, JSON.parse(raw)));
     } catch {
       setStates({});
     }
@@ -113,7 +115,7 @@ export default function ActionCenter({
   const resetDemo = () => {
     setStates({});
     window.localStorage.removeItem(STORAGE_KEY);
-    setMessage("Demo workflow reset. All actions are back to New.");
+    setMessage("Demo workflow reset. All actions are back to New, with all next steps selected.");
   };
 
   if (!selected || !selectedState) return <p>No actions available.</p>;
@@ -193,7 +195,7 @@ export default function ActionCenter({
           </label>
           <button type="button"
             onClick={() => download("partparity-action-plan.csv", actionsToCsv(filtered, states), "text/csv")}>
-            Export action plan CSV
+            Export filtered action plan CSV
           </button>
           <button type="button" className="ghost-button" onClick={resetDemo}>Reset demo</button>
         </div>
@@ -276,7 +278,21 @@ export default function ActionCenter({
                 onChange={(e) => update(selected, { notes: e.target.value })} />
             </label>
 
-            <h3>Next steps checklist</h3>
+            <h3>Next steps to include</h3>
+            <p className="stat-note">
+              Only ticked steps will appear in the downloaded supplier brief, evidence pack,
+              and CSV. Untick steps you do not want included. {selectedNextSteps(selected, selectedState).length} of {selected.nextSteps.length} steps selected.
+            </p>
+            <div className="button-row">
+              <button type="button" className="button"
+                onClick={() => update(selected, { checkedSteps: selected.nextSteps.map((_, i) => i) })}>
+                Select all steps
+              </button>
+              <button type="button" className="button ghost-button"
+                onClick={() => update(selected, { checkedSteps: [] })}>
+                Clear selected steps
+              </button>
+            </div>
             <ol className="checklist">
               {selected.nextSteps.map((step, i) => (
                 <li key={step}>
@@ -322,7 +338,8 @@ export default function ActionCenter({
 
             <h3>Direct outputs</h3>
             <p className="stat-note">
-              Drafts for demo use. PartParity does not email suppliers or write to any ERP in this POC.
+              Drafts for demo use. Downloads use the selected action, current owner and due date,
+              and only the ticked next steps. PartParity does not email suppliers or write to any ERP in this POC.
             </p>
             <div className="button-row">
               <button type="button" className="button orange-button"

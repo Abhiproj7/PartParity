@@ -14,7 +14,7 @@ PartParity is a POC dashboard for automotive and manufacturing clients. It check
 
 - Whole synthetic dataset, clearly labelled.
 - Professional Ascentt themed dashboard for internal team and client showcase.
-- Action Center turns findings into owned actions with playbooks, evidence packs, supplier briefs, scenario simulator, and a savings ledger.
+- Action Center turns findings into owned actions with playbooks, evidence packs, supplier briefs, scenario simulator, and a savings ledger. Only ticked next steps are included in brief, evidence, and CSV outputs.
 - Data and Methodology are docs only, not dashboard pages.
 - No Docker in this version. Run directly with Node and npm.
 - No client data, secrets, or real supplier names.

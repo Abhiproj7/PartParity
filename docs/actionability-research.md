@@ -56,8 +56,8 @@ The sources above are vendor and practitioner material. Any savings percentages 
 ## How v2 implements this
 
 - Action Center replaces the old Findings page. Data and Methodology are docs only, not dashboard pages.
-- Every action has a stable ID, module, evidence, opportunity, confidence, priority score, effort, feasibility, action type, owner role, due window, target outcome, next steps checklist, evidence pack contents, and savings stage.
-- Users can change status, assign owner, set due date, add notes, tick checklist steps, set expected recovery and coverage, and record realised amount. State persists in browser localStorage for the demo.
+- Every action has a stable ID, module, evidence, opportunity, confidence, priority score, effort, feasibility, action type, owner role, due window, target outcome, next steps to include, evidence pack contents, and savings stage.
+- Users can change status, assign owner, set due date, add notes, select which next steps to include in outputs, set expected recovery and coverage, and record realised amount. State persists in browser localStorage for the demo.
 - Direct outputs: evidence pack download (text and JSON), supplier discussion brief (copy or download), and action plan CSV export. These are drafts. The POC does not email suppliers or write to any ERP.
 - Scenario simulator: potential value = identified opportunity x expected recovery % x volume or adoption covered %.
 - Savings ledger: identified, validated, agreed expected, and realised recorded, with a finance validation note and double counting guardrail.
