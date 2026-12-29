@@ -53,7 +53,7 @@ This recreates synthetic CSV files, app JSON data, metadata, and the data dictio
 
 Data and Methodology are docs only (docs/data-dictionary.md and docs/methodology.md), not dashboard pages. Old /data, /methodology, and /findings routes return 404.
 
-Action Center demo state (status, owner, notes, checklist) saves in browser localStorage. Use the Reset demo button in the Action Center to clear it.
+Action Center demo state (status, owner, due date, notes, selected next steps, scenario values, realised amount) saves in browser localStorage. New and reset actions have all next steps selected. Untick steps to exclude them from the supplier brief, evidence pack, and CSV. Existing saved partial selections are preserved. Use the Reset demo button in the Action Center to clear saved state and restore defaults.
 
 ## Troubleshooting
 

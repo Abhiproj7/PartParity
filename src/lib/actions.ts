@@ -1,5 +1,5 @@
 import { commodityFindings, plantFindings, supplierFindings } from "./analytics";
-import { inr } from "./format";
+import { inr, numberIN } from "./format";
 
 export type ModuleName = "Commodity Parity" | "Plant Parity" | "Supplier Parity";
 export type Priority = "High" | "Medium" | "Low";
@@ -73,8 +73,81 @@ export function defaultActionState(action: ParityAction): ActionState {
     recoveryPercent: action.defaultRecoveryPercent,
     coveragePercent: 100,
     realisedAmount: 0,
-    checkedSteps: [],
+    checkedSteps: action.nextSteps.map((_, index) => index),
   };
+}
+
+export function selectedStepIndexes(action: ParityAction, state: ActionState): number[] {
+  const valid = new Set(action.nextSteps.map((_, index) => index));
+  return [...new Set(state.checkedSteps)]
+    .filter((index) => Number.isInteger(index) && valid.has(index))
+    .sort((a, b) => a - b);
+}
+
+export function selectedNextSteps(action: ParityAction, state: ActionState): string[] {
+  return selectedStepIndexes(action, state).map((index) => action.nextSteps[index]);
+}
+
+export function excludedNextSteps(action: ParityAction, state: ActionState): string[] {
+  const selected = new Set(selectedStepIndexes(action, state));
+  return action.nextSteps.filter((_, index) => !selected.has(index));
+}
+
+export function normalizeActionStates(
+  actions: ParityAction[],
+  raw: unknown,
+): Record<string, ActionState> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const saved = raw as Record<string, Partial<ActionState>>;
+  const normalized: Record<string, ActionState> = {};
+  for (const action of actions) {
+    const entry = saved[action.id];
+    if (!entry || typeof entry !== "object") continue;
+    const fallback = defaultActionState(action);
+    const state: ActionState = {
+      status: ACTION_STATUSES.includes(entry.status as ActionStatus)
+        ? (entry.status as ActionStatus)
+        : fallback.status,
+      owner: OWNER_OPTIONS.includes(entry.owner as (typeof OWNER_OPTIONS)[number])
+        ? String(entry.owner)
+        : fallback.owner,
+      dueDate:
+        typeof entry.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.dueDate)
+          ? entry.dueDate
+          : "",
+      notes: typeof entry.notes === "string" ? entry.notes : "",
+      recoveryPercent: Number.isFinite(entry.recoveryPercent)
+        ? Math.min(100, Math.max(0, Number(entry.recoveryPercent)))
+        : fallback.recoveryPercent,
+      coveragePercent: Number.isFinite(entry.coveragePercent)
+        ? Math.min(100, Math.max(0, Number(entry.coveragePercent)))
+        : fallback.coveragePercent,
+      realisedAmount: Number.isFinite(entry.realisedAmount)
+        ? Math.max(0, Number(entry.realisedAmount))
+        : 0,
+      // Existing saved selections are preserved exactly, including a partial
+      // selection made before selected-step semantics were clarified. Actions
+      // with no saved entry use defaultActionState, where all steps are selected.
+      checkedSteps: Array.isArray(entry.checkedSteps)
+        ? entry.checkedSteps.filter((index) => Number.isInteger(index))
+        : fallback.checkedSteps,
+    };
+    state.checkedSteps = selectedStepIndexes(action, state);
+    normalized[action.id] = state;
+  }
+  return normalized;
+}
+
+function formatDueDate(dueDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dueDate);
+  if (!match) return dueDate;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export function priorityFor(score: number): Priority {
@@ -237,10 +310,10 @@ export function buildActions(): ParityAction[] {
         id: `COM-${i + 1}`,
         module: "Commodity Parity",
         title: `${x.description} price is above commodity fair price`,
-        evidence: `Actual Rs ${x.actualPrice.toFixed(0)} versus expected Rs ${x.expectedPrice.toFixed(0)} per piece. Gap ${x.gapPercent.toFixed(1)}%. Main supplier: ${x.supplier}.`,
+        evidence: `Actual Rs ${numberIN(Math.round(x.actualPrice))} versus expected Rs ${numberIN(Math.round(x.expectedPrice))} per piece. Gap ${x.gapPercent.toFixed(1)}%. Main supplier: ${x.supplier}.`,
         opportunity: x.opportunity,
         confidence: x.confidence,
-        targetOutcome: `Revised price close to Rs ${x.expectedPrice.toFixed(0)} per piece, or an equivalent credit, with an index linked formula for future movement.`,
+        targetOutcome: `Revised price close to Rs ${numberIN(Math.round(x.expectedPrice))} per piece, or an equivalent credit, with an index linked formula for future movement.`,
         counterparty: x.supplier,
         partNumber: x.partNumber,
       }),
@@ -250,10 +323,10 @@ export function buildActions(): ParityAction[] {
         id: `PLT-${i + 1}`,
         module: "Plant Parity",
         title: `${x.description} has ${x.dispersionPercent.toFixed(0)}% plant price dispersion`,
-        evidence: `Lowest plant average Rs ${x.lowestPrice.toFixed(0)} and highest Rs ${x.highestPrice.toFixed(0)} per ${x.unit}. Benchmark Rs ${x.benchmarkPrice.toFixed(0)}.`,
+        evidence: `Lowest plant average Rs ${numberIN(Math.round(x.lowestPrice))} and highest Rs ${numberIN(Math.round(x.highestPrice))} per ${x.unit}. Benchmark Rs ${numberIN(Math.round(x.benchmarkPrice))}.`,
         opportunity: x.excessSpend,
         confidence: "High",
-        targetOutcome: `One benchmark rate near Rs ${x.benchmarkPrice.toFixed(0)} per ${x.unit} across all ${x.plantsBuying} plants, with approval needed above benchmark.`,
+        targetOutcome: `One benchmark rate near Rs ${numberIN(Math.round(x.benchmarkPrice))} per ${x.unit} across all ${x.plantsBuying} plants, with approval needed above benchmark.`,
         counterparty: "Plant procurement teams and current MRO suppliers",
         partNumber: x.partNumber,
       }),
@@ -263,10 +336,10 @@ export function buildActions(): ParityAction[] {
         id: `SUP-${i + 1}`,
         module: "Supplier Parity",
         title: `${x.supplier} true cost is higher for ${x.description}`,
-        evidence: `Quoted Rs ${x.quotedPrice.toFixed(0)} and true cost Rs ${x.trueCost.toFixed(0)} per piece. Main driver: ${x.mainDriver}.`,
+        evidence: `Quoted Rs ${numberIN(Math.round(x.quotedPrice))} and true cost Rs ${numberIN(Math.round(x.trueCost))} per piece. Main driver: ${x.mainDriver}.`,
         opportunity: x.opportunity,
         confidence: "Medium",
-        targetOutcome: `Corrective action agreed, unrecovered cost claimed, and volume allocation reviewed against the best true cost of Rs ${x.bestTrueCost.toFixed(0)} per piece.`,
+        targetOutcome: `Corrective action agreed, unrecovered cost claimed, and volume allocation reviewed against the best true cost of Rs ${numberIN(Math.round(x.bestTrueCost))} per piece.`,
         counterparty: x.supplier,
         partNumber: x.partNumber,
       }),
@@ -348,7 +421,7 @@ export function scenarioValue(
 
 function csvCell(value: string | number): string {
   const text = String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 export function actionsToCsv(
@@ -360,23 +433,27 @@ export function actionsToCsv(
     "Confidence", "Effort", "Feasibility", "Action type", "Owner", "Due date",
     "Status", "Identified opportunity (INR)", "Expected recovery %",
     "Coverage %", "Expected value (INR)", "Realised amount (INR)",
-    "Target outcome", "Notes",
+    "Selected next steps count", "Selected next steps", "Target outcome", "Notes",
   ];
   const rows = actions.map((action) => {
     const state = states[action.id] || defaultActionState(action);
+    const selectedSteps = selectedNextSteps(action, state);
     return [
       action.id, action.module, action.title, action.partNumber, action.counterparty,
       action.priority, action.confidence, action.effort, action.feasibility,
       action.actionType, state.owner, state.dueDate, state.status,
       Math.round(action.opportunity), state.recoveryPercent, state.coveragePercent,
       Math.round(scenarioValue(action.opportunity, state.recoveryPercent, state.coveragePercent)),
-      Math.round(state.realisedAmount), action.targetOutcome, state.notes,
+      Math.round(state.realisedAmount), selectedSteps.length,
+      selectedSteps.map((step, index) => `${index + 1}. ${step}`).join("; "),
+      action.targetOutcome, state.notes,
     ].map(csvCell).join(",");
   });
   return [header.map(csvCell).join(","), ...rows].join("\n") + "\n";
 }
 
 export function evidencePackText(action: ParityAction, state: ActionState): string {
+  const selectedSteps = selectedNextSteps(action, state);
   return [
     `PartParity evidence pack (demo draft, synthetic data)`,
     ``,
@@ -391,7 +468,7 @@ export function evidencePackText(action: ParityAction, state: ActionState): stri
     `Recommended action: ${action.actionType}`,
     `Owner: ${state.owner} (${action.ownerRole})`,
     `Status: ${state.status}`,
-    `Due date: ${state.dueDate || action.dueWindow}`,
+    `Due date: ${state.dueDate ? formatDueDate(state.dueDate) : action.dueWindow}`,
     ``,
     `Evidence`,
     action.evidence,
@@ -408,12 +485,12 @@ export function evidencePackText(action: ParityAction, state: ActionState): stri
     `Evidence pack contents`,
     ...action.evidencePack.map((item, i) => `${i + 1}. ${item}`),
     ``,
-    `Next steps`,
-    ...action.nextSteps.map(
-      (step, i) => `${state.checkedSteps.includes(i) ? "[x]" : "[ ]"} ${step}`,
-    ),
+    `Selected next steps (${selectedSteps.length} of ${action.nextSteps.length} selected)`,
+    ...(selectedSteps.length
+      ? selectedSteps.map((step, i) => `${i + 1}. ${step}`)
+      : ["No next steps selected yet."]),
     ``,
-    `Notes`,
+    `Internal notes`,
     state.notes || "No notes recorded yet.",
     ``,
     `Guardrail: synthetic POC data. Identified opportunity is not guaranteed savings. Finance validation is required before any amount is reported as savings. Check for overlap with other actions before adding values together.`,
@@ -421,11 +498,23 @@ export function evidencePackText(action: ParityAction, state: ActionState): stri
 }
 
 export function evidencePackJson(action: ParityAction, state: ActionState): string {
+  const selectedIndexes = selectedStepIndexes(action, state);
+  const selectedSteps = selectedNextSteps(action, state);
+  const excludedSteps = excludedNextSteps(action, state);
+  const workflow = { ...state, checkedSteps: selectedIndexes, selectedNextSteps: selectedSteps };
   return JSON.stringify(
     {
       note: "PartParity demo evidence pack. Synthetic data only. Identified opportunity is not guaranteed savings.",
-      action,
-      workflow: state,
+      action: {
+        ...action,
+        selectedNextStepIndexes: selectedIndexes,
+        selectedNextSteps: selectedSteps,
+        excludedNextSteps: excludedSteps,
+      },
+      selectedNextStepIndexes: selectedIndexes,
+      selectedNextSteps: selectedSteps,
+      excludedNextSteps: excludedSteps,
+      workflow,
       expectedValueInr: Math.round(
         scenarioValue(action.opportunity, state.recoveryPercent, state.coveragePercent),
       ),
@@ -436,6 +525,7 @@ export function evidencePackJson(action: ParityAction, state: ActionState): stri
 }
 
 export function supplierBrief(action: ParityAction, state: ActionState): string {
+  const selectedSteps = selectedNextSteps(action, state);
   const opening =
     action.module === "Commodity Parity"
       ? `We would like to review the current price of ${action.partNumber} against raw material index movement. Our analysis suggests the current price has not fully reflected the recent index softening.`
@@ -444,32 +534,48 @@ export function supplierBrief(action: ParityAction, state: ActionState): string 
         : `We would like to review the total cost performance of ${action.partNumber}. Beyond piece price, quality and delivery related costs are affecting the true cost, and we would like to agree corrective action and cost recovery.`;
   const ask =
     action.module === "Commodity Parity"
-      ? `Our ask: please review the evidence and propose a revised price or credit, and agree an index linked formula so future movement is fair in both directions.`
+      ? `Please review the evidence and propose a revised price or credit, and agree an index linked formula so future movement is fair in both directions.`
       : action.module === "Plant Parity"
-        ? `Our ask: please quote one rate for consolidated volume across plants, close to our benchmark, with a clear rate card validity period.`
-        : `Our ask: please respond to the SCAR with root cause and corrective action, and review the chargeback claim shared with this brief.`;
+        ? `Please quote one rate for consolidated volume across plants, close to our benchmark, with a clear rate card validity period.`
+        : `Please respond to the SCAR with root cause and corrective action, and review the chargeback claim shared with this brief.`;
+  const dueLines = state.dueDate
+    ? [``, `Requested response by: ${formatDueDate(state.dueDate)}`]
+    : [];
+  const closing = state.dueDate
+    ? `Please share your response by ${formatDueDate(state.dueDate)} and propose a date for a joint review.`
+    : `Please share your response and a proposed date for a joint review.`;
   return [
     `Draft discussion brief (demo only, do not send without review)`,
     ``,
     `To: ${action.counterparty}`,
     `Subject: ${action.title} (${action.id})`,
+    `Part number: ${action.partNumber}`,
+    `Action reference: ${action.id}`,
     `Prepared by: ${state.owner}`,
+    ...dueLines,
     ``,
     `Dear team,`,
     ``,
     opening,
     ``,
-    `What our data shows: ${action.evidence}`,
+    `What our data shows`,
+    action.evidence,
     `Identified opportunity under review: ${inr(action.opportunity)} on synthetic POC data.`,
     ``,
+    `Our ask`,
     ask,
     ``,
-    `Target outcome: ${action.targetOutcome}`,
+    `Target outcome`,
+    action.targetOutcome,
     ``,
-    `Next steps we propose:`,
-    ...action.nextSteps.map((step, i) => `${i + 1}. ${step}`),
+    `Next steps we propose`,
+    ...(selectedSteps.length
+      ? selectedSteps.map((step, i) => `${i + 1}. ${step}`)
+      : [
+          "No next steps selected yet. Select at least one next step in PartParity before sending this brief.",
+        ]),
     ``,
-    `Please share your response and a proposed date for a joint review.`,
+    closing,
     ``,
     `Regards,`,
     state.owner,

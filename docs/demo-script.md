@@ -48,10 +48,10 @@ Say: Knowing the leak is step one. Here is what the team does directly on the pl
 
 Demo moves, in order:
 1. Filter to one module and open the top action. Show evidence, priority, owner, due window, and target outcome.
-2. Move status from New to Validating, assign an owner, set a due date, tick the first checklist step.
+2. Move status from New to Validating, assign an owner, set a due date. In Next steps to include, untick any step you do not want in the output. All steps are selected by default, and only ticked steps appear in the brief, evidence pack, and CSV.
 3. Use the scenario simulator: change expected recovery and coverage, show potential value versus identified opportunity.
-4. Download the evidence pack and copy the supplier discussion brief. Say clearly these are drafts for review, nothing is emailed automatically.
-5. Export the action plan CSV for the filtered list.
+4. Preview, copy, or download the supplier discussion brief and confirm it contains only the ticked steps, renumbered. Download the evidence pack for the internal record with notes and workflow values. Say clearly these are drafts for review, nothing is emailed automatically, and internal notes do not appear in the supplier brief.
+5. Export the filtered action plan CSV. It includes current status, owner, due date, selected next steps count, and selected next steps for each filtered action.
 6. Show the savings ledger: identified, validated, agreed expected, realised recorded. Explain finance validation and double counting guardrail.
 
 ### 6. Data and methodology questions

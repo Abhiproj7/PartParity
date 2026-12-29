@@ -29,6 +29,15 @@
 - Home dashboard shows action pipeline and top actions. Module pages link into Action Center with module preselected.
 - Added action workflow tests.
 
+## 2026-12-30 action output accuracy fix
+
+- Manoj tested Action Center and found the supplier brief included all next steps even when some checklist steps were unticked.
+- Clarified checklist semantics as Next steps to include. Only ticked steps now appear in supplier brief copy, download, and preview, evidence pack text and JSON, and action plan CSV.
+- New and reset actions select all next steps by default. Existing saved partial selections are preserved.
+- Supplier brief now uses selected steps renumbered, Indian number formatting, part number, action reference, owner, and requested response date when a due date is set. Internal notes, status, realised amount, and scenario assumptions stay out of the supplier brief.
+- Evidence JSON explicitly separates selectedNextSteps and excludedNextSteps. CSV adds selected next steps count and list, with escaping for commas, quotes, and newlines.
+- Added output accuracy tests for partial selection, no selection, evidence outputs, CSV filtering and escaping, defaults, and saved state preservation.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.

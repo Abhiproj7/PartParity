@@ -59,7 +59,7 @@ Synthetic dataset
 - Commodity: commodity filter, index chart, flagged parts table, next action panel into Action Center.
 - Plant: category filter, dispersion chart, plant benchmark table, next action panel into Action Center.
 - Supplier: rank reversal view, true cost drivers, supplier comparison table, next action panel into Action Center.
-- Action Center: pipeline summary, savings ledger, filters and search, action detail with status workflow, owner, due date, notes, checklist, scenario simulator, evidence pack and supplier brief downloads, action plan CSV export.
+- Action Center: pipeline summary, savings ledger, filters and search, action detail with status workflow, owner, due date, notes, selected next steps, scenario simulator, evidence pack and supplier brief downloads, action plan CSV export.
 - Data and Methodology are not dashboard pages. They live in docs/data-dictionary.md and docs/methodology.md.
 
 ## Analytics design
@@ -74,7 +74,7 @@ Supplier Parity uses quoted price, quality cost, freight cost, recovered chargeb
 
 Findings are built from module outputs and converted into actions ranked by priority score (opportunity size, confidence, feasibility). Each action has a module playbook: price correction for Commodity, benchmark rate and RFQ for Plant, SCAR, chargeback, and allocation review for Supplier. See docs/actionability-research.md for the research behind the workflow.
 
-Workflow state (status, owner, due date, notes, checklist, recovery and coverage assumptions, realised amount) persists in browser localStorage in the POC. This is demo persistence only. A product version needs a database, roles, and audit log. The POC does not email suppliers or write to any ERP. Evidence packs and supplier briefs are drafts for review.
+Workflow state (status, owner, due date, notes, selected next steps, recovery and coverage assumptions, realised amount) persists in browser localStorage in the POC. This is demo persistence only. A product version needs a database, roles, and audit log. The POC does not email suppliers or write to any ERP. Evidence packs and supplier briefs are drafts for review.
 
 ## Data design
 
