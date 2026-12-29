@@ -1,0 +1,85 @@
+part_id,part_number,description,category,commodity_family,unit,part_type,annual_volume
+PART0001,PP-ST-1000,Brake disc variant 1,Braking,Steel,piece,Direct,233300
+PART0002,PP-ST-1001,Gear blank variant 1,Transmission,Steel,piece,Direct,134700
+PART0003,PP-ST-1002,Suspension arm variant 1,Chassis,Steel,piece,Direct,171900
+PART0004,PP-ST-1003,Wheel hub variant 1,Chassis,Steel,piece,Direct,124900
+PART0005,PP-ST-1004,Exhaust flange variant 1,Powertrain,Steel,piece,Direct,159600
+PART0006,PP-ST-1005,Seat frame tube variant 1,Interior,Steel,piece,Direct,226500
+PART0007,PP-AL-1006,Aluminium housing variant 1,Powertrain,Aluminium,piece,Direct,224700
+PART0008,PP-AL-1007,Heat shield variant 1,Powertrain,Aluminium,piece,Direct,234600
+PART0009,PP-AL-1008,Mirror bracket variant 1,Exterior,Aluminium,piece,Direct,152800
+PART0010,PP-AL-1009,Battery tray variant 1,Electric vehicle,Aluminium,piece,Direct,162900
+PART0011,PP-RE-1010,Bumper bracket variant 1,Exterior,Resin,piece,Direct,219700
+PART0012,PP-RE-1011,Door trim carrier variant 1,Interior,Resin,piece,Direct,132900
+PART0013,PP-RE-1012,Air intake duct variant 1,Powertrain,Resin,piece,Direct,190300
+PART0014,PP-RE-1013,Fan shroud variant 1,Cooling,Resin,piece,Direct,127500
+PART0015,PP-CO-1014,Wiring terminal set variant 1,Electrical,Copper,piece,Direct,174400
+PART0016,PP-CO-1015,Motor winding kit variant 1,Electric vehicle,Copper,piece,Direct,97800
+PART0017,PP-ST-1016,Brake disc variant 2,Braking,Steel,piece,Direct,233100
+PART0018,PP-ST-1017,Gear blank variant 2,Transmission,Steel,piece,Direct,173900
+PART0019,PP-ST-1018,Suspension arm variant 2,Chassis,Steel,piece,Direct,139000
+PART0020,PP-ST-1019,Wheel hub variant 2,Chassis,Steel,piece,Direct,140000
+PART0021,PP-ST-1020,Exhaust flange variant 2,Powertrain,Steel,piece,Direct,251300
+PART0022,PP-ST-1021,Seat frame tube variant 2,Interior,Steel,piece,Direct,140800
+PART0023,PP-AL-1022,Aluminium housing variant 2,Powertrain,Aluminium,piece,Direct,133200
+PART0024,PP-AL-1023,Heat shield variant 2,Powertrain,Aluminium,piece,Direct,167500
+PART0025,PP-AL-1024,Mirror bracket variant 2,Exterior,Aluminium,piece,Direct,27800
+PART0026,PP-AL-1025,Battery tray variant 2,Electric vehicle,Aluminium,piece,Direct,45300
+PART0027,PP-RE-1026,Bumper bracket variant 2,Exterior,Resin,piece,Direct,196500
+PART0028,PP-RE-1027,Door trim carrier variant 2,Interior,Resin,piece,Direct,155300
+PART0029,PP-RE-1028,Air intake duct variant 2,Powertrain,Resin,piece,Direct,241400
+PART0030,PP-RE-1029,Fan shroud variant 2,Cooling,Resin,piece,Direct,242500
+PART0031,PP-CO-1030,Wiring terminal set variant 2,Electrical,Copper,piece,Direct,141000
+PART0032,PP-CO-1031,Motor winding kit variant 2,Electric vehicle,Copper,piece,Direct,236400
+PART0033,PP-ST-1032,Brake disc variant 3,Braking,Steel,piece,Direct,91300
+PART0034,PP-ST-1033,Gear blank variant 3,Transmission,Steel,piece,Direct,192100
+PART0035,PP-ST-1034,Suspension arm variant 3,Chassis,Steel,piece,Direct,107200
+PART0036,PP-ST-1035,Wheel hub variant 3,Chassis,Steel,piece,Direct,82500
+PART0037,PP-ST-1036,Exhaust flange variant 3,Powertrain,Steel,piece,Direct,50100
+PART0038,PP-ST-1037,Seat frame tube variant 3,Interior,Steel,piece,Direct,39900
+PART0039,PP-AL-1038,Aluminium housing variant 3,Powertrain,Aluminium,piece,Direct,130800
+PART0040,PP-AL-1039,Heat shield variant 3,Powertrain,Aluminium,piece,Direct,81300
+PART0041,PP-AL-1040,Mirror bracket variant 3,Exterior,Aluminium,piece,Direct,71400
+PART0042,PP-AL-1041,Battery tray variant 3,Electric vehicle,Aluminium,piece,Direct,55000
+PART0043,PP-RE-1042,Bumper bracket variant 3,Exterior,Resin,piece,Direct,101500
+PART0044,PP-RE-1043,Door trim carrier variant 3,Interior,Resin,piece,Direct,105100
+PART0045,PP-RE-1044,Air intake duct variant 3,Powertrain,Resin,piece,Direct,144000
+PART0046,PP-RE-1045,Fan shroud variant 3,Cooling,Resin,piece,Direct,36900
+PART0047,PP-CO-1046,Wiring terminal set variant 3,Electrical,Copper,piece,Direct,40600
+PART0048,PP-CO-1047,Motor winding kit variant 3,Electric vehicle,Copper,piece,Direct,83100
+MRO0001,MRO-2000,Deep groove bearing 6205 type 1,Bearings,Indirect,piece,MRO,2904
+MRO0002,MRO-2001,Nitrile safety gloves type 1,Safety,Indirect,pair,MRO,11015
+MRO0003,MRO-2002,Hydraulic oil ISO 46 type 1,Lubricants,Indirect,litre,MRO,16144
+MRO0004,MRO-2003,Carbide insert pack type 1,Cutting tools,Indirect,pack,MRO,8965
+MRO0005,MRO-2004,Welding wire spool type 1,Welding,Indirect,spool,MRO,30421
+MRO0006,MRO-2005,Abrasive disc pack type 1,Consumables,Indirect,pack,MRO,7739
+MRO0007,MRO-2006,Pneumatic fitting set type 1,Maintenance,Indirect,set,MRO,11481
+MRO0008,MRO-2007,LED high bay lamp type 1,Electrical MRO,Indirect,piece,MRO,4734
+MRO0009,MRO-2008,Chain lubricant spray type 1,Lubricants,Indirect,can,MRO,17940
+MRO0010,MRO-2009,Torque wrench calibration type 1,Services,Indirect,job,MRO,19392
+MRO0011,MRO-2010,Industrial cleaning solvent type 1,Chemicals,Indirect,litre,MRO,8729
+MRO0012,MRO-2011,Forklift tyre type 1,Material handling,Indirect,piece,MRO,36413
+MRO0013,MRO-2012,Deep groove bearing 6205 type 2,Bearings,Indirect,piece,MRO,30780
+MRO0014,MRO-2013,Nitrile safety gloves type 2,Safety,Indirect,pair,MRO,32633
+MRO0015,MRO-2014,Hydraulic oil ISO 46 type 2,Lubricants,Indirect,litre,MRO,22504
+MRO0016,MRO-2015,Carbide insert pack type 2,Cutting tools,Indirect,pack,MRO,14021
+MRO0017,MRO-2016,Welding wire spool type 2,Welding,Indirect,spool,MRO,28531
+MRO0018,MRO-2017,Abrasive disc pack type 2,Consumables,Indirect,pack,MRO,23348
+MRO0019,MRO-2018,Pneumatic fitting set type 2,Maintenance,Indirect,set,MRO,11234
+MRO0020,MRO-2019,LED high bay lamp type 2,Electrical MRO,Indirect,piece,MRO,22360
+MRO0021,MRO-2020,Chain lubricant spray type 2,Lubricants,Indirect,can,MRO,30067
+MRO0022,MRO-2021,Torque wrench calibration type 2,Services,Indirect,job,MRO,15707
+MRO0023,MRO-2022,Industrial cleaning solvent type 2,Chemicals,Indirect,litre,MRO,22241
+MRO0024,MRO-2023,Forklift tyre type 2,Material handling,Indirect,piece,MRO,19723
+MRO0025,MRO-2024,Deep groove bearing 6205 type 3,Bearings,Indirect,piece,MRO,17829
+MRO0026,MRO-2025,Nitrile safety gloves type 3,Safety,Indirect,pair,MRO,7298
+MRO0027,MRO-2026,Hydraulic oil ISO 46 type 3,Lubricants,Indirect,litre,MRO,6719
+MRO0028,MRO-2027,Carbide insert pack type 3,Cutting tools,Indirect,pack,MRO,35857
+MRO0029,MRO-2028,Welding wire spool type 3,Welding,Indirect,spool,MRO,17946
+MRO0030,MRO-2029,Abrasive disc pack type 3,Consumables,Indirect,pack,MRO,9608
+MRO0031,MRO-2030,Pneumatic fitting set type 3,Maintenance,Indirect,set,MRO,40528
+MRO0032,MRO-2031,LED high bay lamp type 3,Electrical MRO,Indirect,piece,MRO,8000
+MRO0033,MRO-2032,Chain lubricant spray type 3,Lubricants,Indirect,can,MRO,2998
+MRO0034,MRO-2033,Torque wrench calibration type 3,Services,Indirect,job,MRO,37401
+MRO0035,MRO-2034,Industrial cleaning solvent type 3,Chemicals,Indirect,litre,MRO,34980
+MRO0036,MRO-2035,Forklift tyre type 3,Material handling,Indirect,piece,MRO,34349

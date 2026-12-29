@@ -1,0 +1,22 @@
+{
+  "dataset_name": "PartParity synthetic POC data",
+  "generated_on": "2026-12-29",
+  "seed": 20261229,
+  "period_start": "2024-01-01",
+  "period_end": "2025-12-01",
+  "currency": "INR",
+  "synthetic": true,
+  "note": "All companies, plants, suppliers, prices, and events are synthetic and created for POC demonstration. No client data is included.",
+  "row_counts": {
+    "plants": 5,
+    "suppliers": 18,
+    "parts": 84,
+    "part_materials": 48,
+    "commodity_indices": 96,
+    "purchase_orders": 4896,
+    "invoices": 4416,
+    "quality_events": 505,
+    "freight_events": 369,
+    "chargebacks": 362
+  }
+}
