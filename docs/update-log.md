@@ -49,6 +49,17 @@
 - Small responsive and density polish for tablet and phone widths, including two column ledger on tablet and a capped scrollable action list on smaller screens.
 - No analytics, formulas, outputs, data, or dashboard pages changed. Data and Methodology remain docs only.
 
+## 2026-12-30 plantwise filters and plain labels
+
+- Added Plant filter with All plants and each synthetic plant, working together with category filter through URL parameters.
+- Added plantwise distribution cards showing MRO spend, extra money spent above fair target, share of extra spend, items bought, items above fair target, and average extra percent.
+- Single plant view shows selected plant price, fair target price, cheapest and costliest plant prices, gap versus fair target, quantity, extra money spent, and plain status.
+- All plants view shows plant price chips for each item, with cheapest and costliest highlighted.
+- Renamed jargon labels to plain language: cheapest plant price, fair target price, costliest plant price, price gap, quantity bought in a year, and extra money spent.
+- Added hover and keyboard focus info tips plus a plain language glossary strip on Plant page. Commodity and Supplier table headers also use simpler labels with info tips.
+- Added analytics tests for plant distribution totals, selected plant filtering, gap, extra spend, and status.
+- Clean POC document is shared with a clear filename, PartParity-POC-Document-Share-Ready.pdf, with no reusable theme prompt appendix. Older 7 page downloads should be replaced.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.

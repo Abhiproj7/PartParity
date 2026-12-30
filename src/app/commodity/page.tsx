@@ -2,6 +2,7 @@ import { commodityFindings, commoditySeries } from "@/lib/analytics";
 import { inr, numberIN, pct } from "@/lib/format";
 import Link from "next/link";
 import { Eyebrow, LineChart, PageHead, StatCard } from "@/components/ui";
+import { HeaderWithTip } from "@/components/info-tip";
 
 const families = ["All", "Steel", "Aluminium", "Resin", "Copper"];
 const colors: Record<string, string> = { Steel: "#f58321", Aluminium: "#262626", Resin: "#b45309", Copper: "#8a8177" };
@@ -29,8 +30,8 @@ export default async function CommodityPage({ searchParams }: { searchParams: Pr
       </form>
       <section className="grid grid-3">
         <StatCard label="Parts reviewed" value={numberIN(rows.length)} note="Direct parts with material share data." />
-        <StatCard label="Flagged parts" value={numberIN(flagged.length)} note="Actual price more than 3% above fair price." />
-        <StatCard label="Identified opportunity" value={inr(opportunity)} note="Annualised synthetic opportunity for flagged parts." />
+        <StatCard label="Parts to review" value={numberIN(flagged.length)} note="Actual price more than 3% above fair price." />
+        <StatCard label="Money to review" value={inr(opportunity)} note="Annualised synthetic opportunity for flagged parts." />
       </section>
 
       <section className="section card next-action-panel">
@@ -51,10 +52,10 @@ export default async function CommodityPage({ searchParams }: { searchParams: Pr
         </div>
       </section>
       <section className="section">
-        <div className="section-head"><div><Eyebrow>Flagged parts</Eyebrow><h2>Price correction candidates</h2></div></div>
+        <div className="section-head"><div><Eyebrow>Parts to review</Eyebrow><h2>Price correction candidates</h2></div></div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Part</th><th>Supplier</th><th>Index change</th><th>Fair price</th><th>Actual price</th><th>Gap</th><th>Annual volume</th><th>Opportunity</th></tr></thead>
+            <thead><tr><th>Part</th><th>Supplier</th><th><HeaderWithTip label="Raw material price change" text="How much the raw material index has moved from the base period." /></th><th><HeaderWithTip label="Fair price" text="Estimated fair part price after raw material movement and material share." /></th><th><HeaderWithTip label="Price paid now" text="Recent average price paid to the supplier." /></th><th><HeaderWithTip label="Extra versus fair price" text="How much higher the price paid now is than the fair price." /></th><th><HeaderWithTip label="Quantity bought in a year" text="Total quantity bought in the last 12 months." /></th><th><HeaderWithTip label="Money to review" text="Possible annual value if price moves to fair price. It is not guaranteed savings." /></th></tr></thead>
             <tbody>
               {rows.slice(0, 24).map((row) => (
                 <tr key={row.partId}>

@@ -2,6 +2,7 @@ import { supplierFindings } from "@/lib/analytics";
 import { inr, numberIN } from "@/lib/format";
 import Link from "next/link";
 import { BarList, Eyebrow, PageHead, StatCard } from "@/components/ui";
+import { HeaderWithTip } from "@/components/info-tip";
 
 export default async function SupplierPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const params = await searchParams;
@@ -18,7 +19,7 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
       <form className="filterbar" method="get">
         <label>View
           <select name="view" defaultValue={view}>
-            <option value="reversals">Rank reversals only</option>
+            <option value="reversals">Cheapest quote warnings only</option>
             <option value="all">All supplier options</option>
           </select>
         </label>
@@ -26,7 +27,7 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
       </form>
       <section className="grid grid-3">
         <StatCard label="Supplier options compared" value={numberIN(all.length)} note="Direct part and supplier combinations with enough volume." />
-        <StatCard label="Rank reversal warnings" value={numberIN(reversals.length)} note="Quote rank looks better than true cost rank." />
+        <StatCard label="Cheapest quote warnings" value={numberIN(reversals.length)} note="Supplier looks cheap on quote but costly after quality and freight." />
         <StatCard label="True cost opportunity" value={inr(opportunity)} note="Gap to best true cost option in synthetic data." />
       </section>
 
@@ -52,7 +53,7 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
         <div className="section-head"><div><Eyebrow>Supplier comparison</Eyebrow><h2>Quote price versus true cost</h2></div></div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Part and supplier</th><th>Qty</th><th>Quoted price</th><th>Added cost</th><th>Recovered</th><th>True cost</th><th>Rank change</th><th>Opportunity</th></tr></thead>
+            <thead><tr><th>Part and supplier</th><th><HeaderWithTip label="Quantity bought" text="Quantity bought from this supplier in the last 12 months." /></th><th><HeaderWithTip label="Quote price" text="Price quoted or paid per piece before extra quality and freight cost." /></th><th><HeaderWithTip label="Extra cost per piece" text="Quality, rework, sorting, warranty, line stop, and premium freight cost spread per piece." /></th><th><HeaderWithTip label="Money recovered" text="Chargeback money recovered from the supplier, spread per piece." /></th><th><HeaderWithTip label="Real total cost" text="Quote price plus extra cost, minus money recovered." /></th><th><HeaderWithTip label="Cheapest warning" text="Shows if supplier position changes when real total cost is used instead of quote price." /></th><th><HeaderWithTip label="Money to review" text="Possible value versus the best real total cost option. It is not guaranteed savings." /></th></tr></thead>
             <tbody>
               {rows.slice(0, 28).map((row) => (
                 <tr key={`${row.partId}-${row.supplierId}`}>
@@ -62,7 +63,7 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
                   <td>{inr(row.addedCostPerUnit, false)}<span>{row.mainDriver}</span></td>
                   <td>{inr(row.recoveredPerUnit, false)}</td>
                   <td><strong>{inr(row.trueCost, false)}</strong><span>Best {inr(row.bestTrueCost, false)}</span></td>
-                  <td><span className={row.rankReversal ? "pill" : "pill grey"}>Quote {row.quotedRank} to true {row.trueRank}</span></td>
+                  <td><span className={row.rankReversal ? "pill" : "pill grey"}>Quote place {row.quotedRank} to real cost place {row.trueRank}</span></td>
                   <td><strong>{inr(row.opportunity)}</strong></td>
                 </tr>
               ))}

@@ -79,7 +79,7 @@ export type PlantFinding = {
   partId: string; partNumber: string; description: string; category: string; unit: string;
   plantsBuying: number; lowestPrice: number; highestPrice: number; benchmarkPrice: number;
   dispersionPercent: number; annualQuantity: number; excessSpend: number;
-  plantPrices: { plant: string; price: number; quantity: number }[];
+  plantPrices: { plantId: string; plant: string; price: number; quantity: number }[];
   action: string;
 };
 
@@ -90,6 +90,7 @@ export function plantFindings(): PlantFinding[] {
     const byPlant = new Map<string, typeof rows>();
     for (const row of rows) byPlant.set(row.plant_id, [...(byPlant.get(row.plant_id) || []), row]);
     const plantPrices = [...byPlant.entries()].map(([plantId, plantRows]) => ({
+      plantId,
       plant: plantById.get(plantId)?.plant_name || plantId,
       price: weightedAverage(plantRows),
       quantity: plantRows.reduce((sum, r) => sum + r.quantity, 0),
@@ -108,6 +109,104 @@ export function plantFindings(): PlantFinding[] {
       action: dispersionPercent > 25 ? "Consolidate buying and renegotiate" : dispersionPercent > 12 ? "Align plant price to benchmark" : "Monitor",
     };
   }).sort((a, b) => b.excessSpend - a.excessSpend);
+}
+
+
+export type PlantDistribution = {
+  plantId: string;
+  plant: string;
+  spend: number;
+  fairSpend: number;
+  excessSpend: number;
+  excessSharePercent: number;
+  itemsBought: number;
+  itemsAboveFairTarget: number;
+  averagePremiumPercent: number;
+};
+
+export function plantDistribution(findings: PlantFinding[] = plantFindings()): PlantDistribution[] {
+  const byPlant = new Map<string, Omit<PlantDistribution, "excessSharePercent" | "averagePremiumPercent">>();
+  for (const plant of t.plants) {
+    byPlant.set(plant.plant_id, {
+      plantId: plant.plant_id,
+      plant: plant.plant_name,
+      spend: 0,
+      fairSpend: 0,
+      excessSpend: 0,
+      itemsBought: 0,
+      itemsAboveFairTarget: 0,
+    });
+  }
+  for (const finding of findings) {
+    for (const price of finding.plantPrices) {
+      const row = byPlant.get(price.plantId) || {
+        plantId: price.plantId,
+        plant: price.plant,
+        spend: 0,
+        fairSpend: 0,
+        excessSpend: 0,
+        itemsBought: 0,
+        itemsAboveFairTarget: 0,
+      };
+      row.spend += price.price * price.quantity;
+      row.fairSpend += finding.benchmarkPrice * price.quantity;
+      row.excessSpend += Math.max(0, price.price - finding.benchmarkPrice) * price.quantity;
+      row.itemsBought += 1;
+      if (price.price > finding.benchmarkPrice) row.itemsAboveFairTarget += 1;
+      byPlant.set(price.plantId, row);
+    }
+  }
+  const totalExcess = [...byPlant.values()].reduce((sum, row) => sum + row.excessSpend, 0);
+  return [...byPlant.values()]
+    .map((row) => ({
+      ...row,
+      excessSharePercent: totalExcess ? (row.excessSpend / totalExcess) * 100 : 0,
+      averagePremiumPercent: row.fairSpend ? (row.excessSpend / row.fairSpend) * 100 : 0,
+    }))
+    .sort((a, b) => b.excessSpend - a.excessSpend);
+}
+
+export type SelectedPlantRow = {
+  finding: PlantFinding;
+  plantId: string;
+  plant: string;
+  selectedPrice: number;
+  quantity: number;
+  gapVersusFairPercent: number;
+  excessSpend: number;
+  status: string;
+};
+
+export function selectedPlantRows(
+  findings: PlantFinding[],
+  plantId: string,
+): SelectedPlantRow[] {
+  return findings
+    .flatMap((finding) => {
+      const selected = finding.plantPrices.find((price) => price.plantId === plantId);
+      if (!selected) return [];
+      const status =
+        selected.price === finding.lowestPrice
+          ? "Cheapest plant"
+          : selected.price === finding.highestPrice
+            ? "Costliest plant, above fair target"
+            : selected.price > finding.benchmarkPrice
+              ? "Above fair target"
+              : "At or below fair target";
+      return [{
+        finding,
+        plantId: selected.plantId,
+        plant: selected.plant,
+        selectedPrice: selected.price,
+        quantity: selected.quantity,
+        gapVersusFairPercent: finding.benchmarkPrice
+          ? ((selected.price - finding.benchmarkPrice) / finding.benchmarkPrice) * 100
+          : 0,
+        excessSpend: Math.max(0, selected.price - finding.benchmarkPrice) * selected.quantity,
+        status,
+      }];
+    })
+    .sort((a, b) => b.excessSpend - a.excessSpend || b.gapVersusFairPercent - a.gapVersusFairPercent);
 }
 
 export type SupplierFinding = {
