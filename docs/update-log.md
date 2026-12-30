@@ -67,6 +67,12 @@
 - Rebuilt Commodity chart from actual synthetic monthly index data, 24 points per family, Jan 2024 to Dec 2025: fine lines, y axis values, dashed base 100 line, quarterly month labels, peak markers, end labels, hover crosshair with exact values, month slider, legend toggles, and peak/latest summary cards.
 - Added commodity chart mapping tests for 24 points, base 100, latest values, peak values, month labels, axis ticks, and end label spacing.
 
+## 2026-12-30 tooltip scroll anchor fix
+
+- Fixed info tips detaching from their icon while scrolling. Root cause: tips were fixed positioned inside page sections that keep an entrance animation transform, so viewport coordinates were applied relative to the section instead of the screen.
+- Tips now render through a portal to the page body, recompute position on page scroll, table horizontal scroll, and resize, and close when the icon scrolls under the sticky header or out of view.
+- Added position tests covering scroll follow, header close, off-screen close, clamping, and flip above.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.
