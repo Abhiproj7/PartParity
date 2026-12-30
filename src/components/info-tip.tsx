@@ -1,16 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./info-tip.module.css";
+import { computeTipPosition, type TipPosition } from "@/lib/info-tip-position";
 
 /**
- * Singleton tooltip manager.
+ * Singleton tooltip manager: only one info tip active anywhere on the page.
  *
- * Only one info tip can be active anywhere on the page. Hovering or focusing
- * a second tip immediately replaces the first, even if the first button still
- * has keyboard focus. This fixes the overlapping double tooltip seen when a
- * focused header tip and a hovered neighbouring header tip were both shown
- * by pure CSS :hover and :focus-within rules.
+ * Scroll bug fix: the tip is rendered through a portal to document.body.
+ * Previously it was position:fixed inside the page section, but the page
+ * entrance animation (.page > * { animation: page-in ... both }) leaves a
+ * transform on the section, and a transformed ancestor becomes the
+ * containing block for fixed descendants. Viewport coordinates were then
+ * applied relative to the section, so on scroll the tip detached from its
+ * icon and floated over the nav/table. Portalling to body removes that
+ * ancestor, and position is recomputed on scroll/resize via rAF. When the
+ * anchor scrolls under the sticky header or out of view, the tip closes.
  */
 let activeTipId: string | null = null;
 const listeners = new Set<(id: string | null) => void>();
@@ -28,42 +34,59 @@ function subscribe(listener: (id: string | null) => void) {
   };
 }
 
-type TipPosition = { left: number; top: number; placement: "below" | "above" };
-
 export function InfoTip({ label, text }: { label: string; text: string }) {
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const tipId = `info-tip-${rawId}`;
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const rafRef = useRef<number | null>(null);
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState<TipPosition | null>(null);
+
+  const hide = useCallback(() => {
+    if (activeTipId === tipId) setActiveTip(null);
+  }, [tipId]);
 
   const place = useCallback(() => {
     const button = buttonRef.current;
     if (!button) return;
     const rect = button.getBoundingClientRect();
-    const tipWidth = Math.min(264, window.innerWidth - 24);
-    const half = tipWidth / 2;
-    const center = rect.left + rect.width / 2;
-    const left = Math.min(Math.max(center, half + 12), window.innerWidth - half - 12);
-    const estimatedHeight = 92;
-    const placement = rect.bottom + estimatedHeight + 16 > window.innerHeight ? "above" : "below";
-    const top = placement === "below" ? rect.bottom + 10 : rect.top - 10;
-    setPosition({ left, top, placement });
-  }, []);
+    const header = document.querySelector(".topbar");
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    // Hide if a scrollable table container has clipped the anchor away.
+    const scroller = button.closest(".table-wrap");
+    if (scroller) {
+      const box = scroller.getBoundingClientRect();
+      if (rect.right < box.left || rect.left > box.right || rect.bottom < box.top || rect.top > box.bottom) {
+        hide();
+        return;
+      }
+    }
+    const next = computeTipPosition(rect, { width: window.innerWidth, height: window.innerHeight }, headerBottom);
+    if (!next) {
+      hide();
+      return;
+    }
+    setPosition(next);
+  }, [hide]);
+
+  const schedulePlace = useCallback(() => {
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      place();
+    });
+  }, [place]);
 
   const show = useCallback(() => {
     place();
     setActiveTip(tipId);
   }, [place, tipId]);
 
-  const hide = useCallback(() => {
-    if (activeTipId === tipId) setActiveTip(null);
-  }, [tipId]);
-
   useEffect(() => subscribe((id) => setVisible(id === tipId)), [tipId]);
 
   useEffect(() => {
     if (!visible) return;
+    place();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         hide();
@@ -73,18 +96,24 @@ export function InfoTip({ label, text }: { label: string; text: string }) {
     const onPointerDown = (event: PointerEvent) => {
       if (!buttonRef.current?.contains(event.target as Node)) hide();
     };
-    const onScrollOrResize = () => place();
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("scroll", onScrollOrResize, true);
-    window.addEventListener("resize", onScrollOrResize);
+    // Capture true catches nested table horizontal scroll as well as page scroll.
+    window.addEventListener("scroll", schedulePlace, true);
+    window.addEventListener("resize", schedulePlace);
+    window.visualViewport?.addEventListener("scroll", schedulePlace);
+    window.visualViewport?.addEventListener("resize", schedulePlace);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("scroll", onScrollOrResize, true);
-      window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("scroll", schedulePlace, true);
+      window.removeEventListener("resize", schedulePlace);
+      window.visualViewport?.removeEventListener("scroll", schedulePlace);
+      window.visualViewport?.removeEventListener("resize", schedulePlace);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
     };
-  }, [visible, hide, place]);
+  }, [visible, hide, place, schedulePlace]);
 
   useEffect(() => () => hide(), [hide]);
 
@@ -108,17 +137,20 @@ export function InfoTip({ label, text }: { label: string; text: string }) {
       >
         i
       </button>
-      {visible && position ? (
-        <span
-          id={tipId}
-          role="tooltip"
-          className={`${styles.tip} ${position.placement === "above" ? styles.tipAbove : ""}`}
-          style={{ left: position.left, top: position.top }}
-        >
-          <strong>{label}</strong>
-          {text}
-        </span>
-      ) : null}
+      {visible && position
+        ? createPortal(
+            <span
+              id={tipId}
+              role="tooltip"
+              className={`${styles.tip} ${position.placement === "above" ? styles.tipAbove : ""}`}
+              style={{ left: position.left, top: position.top }}
+            >
+              <strong>{label}</strong>
+              {text}
+            </span>,
+            document.body,
+          )
+        : null}
     </span>
   );
 }
