@@ -199,7 +199,7 @@ export default function ActionCenter({
           </button>
           <button type="button" className="ghost-button" onClick={resetDemo}>Reset demo</button>
         </div>
-        {message ? <p className="note" role="status">{message}</p> : null}
+        {message ? <p className="note status-message" role="status">{message}</p> : null}
         <p className="stat-note">
           Showing {numberIN(filtered.length)} of {numberIN(actions.length)} actions, ranked by
           priority score. Workflow changes save in this browser only (demo persistence, no database yet).
@@ -207,12 +207,13 @@ export default function ActionCenter({
 
         <div className="action-layout">
           <div className="action-list" role="listbox" aria-label="Actions">
-            {filtered.map((action) => {
+            {filtered.map((action, index) => {
               const state = stateFor(action);
               return (
                 <button key={action.id} type="button" role="option"
                   aria-selected={action.id === selected.id}
                   className={action.id === selected.id ? "action-row selected" : "action-row"}
+                  style={{ animationDelay: `${Math.min(index, 12) * 35}ms` }}
                   onClick={() => setSelectedId(action.id)}>
                   <span className="action-row-top">
                     <strong>{action.id}</strong>
@@ -232,7 +233,7 @@ export default function ActionCenter({
             {filtered.length === 0 ? <p className="note">No actions match these filters.</p> : null}
           </div>
 
-          <article className="card action-detail" aria-label="Selected action detail">
+          <article key={selected.id} className="card action-detail" aria-label="Selected action detail">
             <div className="eyebrow">[{selected.id} · {selected.module}]</div>
             <h2>{selected.title}</h2>
             <p>{selected.evidence}</p>

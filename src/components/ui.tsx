@@ -30,13 +30,13 @@ export function BarList({ items }: { items: { label: string; sub?: string; value
   const max = Math.max(...items.map((x) => x.value), 1);
   return (
     <div>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <div className="bar-row" key={item.label}>
           <div>
             <div className="bar-label">{item.label}</div>
             {item.sub ? <div className="bar-sub">{item.sub}</div> : null}
           </div>
-          <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.max(3, (item.value / max) * 100)}%` }} /></div>
+          <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.max(3, (item.value / max) * 100)}%`, animationDelay: `${index * 110}ms` }} /></div>
           <strong>{item.display}</strong>
         </div>
       ))}
@@ -74,9 +74,9 @@ export function LineChart({ series }: { series: { label: string; values: number[
       })}
       {series.map((s) => (
         <g key={s.label}>
-          <polyline fill="none" stroke={s.color} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round"
+          <polyline className="chart-line" pathLength={100} fill="none" stroke={s.color} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round"
             points={s.values.map((value, i) => `${x(i, s.values.length)},${y(value)}`).join(" ")} />
-          <circle cx={x(s.values.length - 1, s.values.length)} cy={y(s.values[s.values.length - 1])} r="6" fill={s.color} />
+          <circle className="chart-dot" cx={x(s.values.length - 1, s.values.length)} cy={y(s.values[s.values.length - 1])} r="6" fill={s.color} />
         </g>
       ))}
       <text x={padding} y={height - 10} fill="#68625c" fontSize="13">Jan 2024</text>
