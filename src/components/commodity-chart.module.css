@@ -1,0 +1,258 @@
+.chartBlock {
+  margin-top: 8px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e7dfd4;
+  background: white;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: #262626;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.legendItem:hover {
+  border-color: #f0b27a;
+  background: #fff8f1;
+}
+
+.legendItem i,
+.tooltip i,
+.summaryCard i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  flex: none;
+}
+
+.legendItem strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.legendHidden {
+  opacity: 0.42;
+}
+
+.legendHidden strong {
+  text-decoration: line-through;
+}
+
+.legendNote {
+  margin-left: auto;
+  color: #68625c;
+  font-size: 12px;
+}
+
+.chartWrap {
+  position: relative;
+  border: 1px solid #f0e9df;
+  background: linear-gradient(180deg, #fffdf9, white);
+  touch-action: pan-y;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gridline {
+  stroke: #efe6d8;
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: #d8a06a;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.baselineLabel {
+  fill: #9a4a05;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.axisText {
+  fill: #68625c;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.endLabel {
+  fill: #262626;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.crosshair {
+  stroke: #c9a87c;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.tooltip {
+  position: absolute;
+  top: 14px;
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  min-width: 158px;
+  padding: 10px 12px;
+  background: #262626;
+  color: #fff7ee;
+  font-size: 12.5px;
+  box-shadow: 0 14px 32px rgba(22, 22, 22, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.tooltipVisible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tooltip strong {
+  margin-bottom: 2px;
+  color: #ffb26b;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tooltip span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tooltip b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrubber {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 320px) 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  color: #68625c;
+  font-size: 13px;
+}
+
+.scrubber label {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.scrubber input {
+  min-height: auto;
+  width: 100%;
+  accent-color: #f58321;
+  cursor: pointer;
+}
+
+.scrubber output {
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.summaryCard {
+  border: 1px solid #e7dfd4;
+  border-top: 3px solid #f58321;
+  background: white;
+  padding: 14px 16px;
+}
+
+.summaryCard span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #68625c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.summaryCard strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryCard p {
+  margin: 6px 0 0;
+  color: #68625c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .legendNote {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .scrubber {
+    grid-template-columns: auto 1fr;
+  }
+
+  .scrubber output {
+    grid-column: 1 / -1;
+  }
+
+  .tooltip {
+    min-width: 138px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legendItem,
+  .tooltip {
+    transition: none;
+  }
+}

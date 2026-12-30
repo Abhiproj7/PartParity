@@ -60,6 +60,13 @@
 - Added analytics tests for plant distribution totals, selected plant filtering, gap, extra spend, and status.
 - Clean POC document is shared with a clear filename, PartParity-POC-Document-Share-Ready.pdf, with no reusable theme prompt appendix. Older 7 page downloads should be replaced.
 
+## 2026-12-30 tooltip, table, and chart polish
+
+- Fixed overlapping header tooltips: only one info tip can show at a time across Plant, Commodity, and Supplier, even when one icon has focus and another is hovered. Tips wrap inside a viewport clamped box, close on Escape, blur, mouse leave, or outside tap.
+- Fixed Plant table layout: wide sticky item column, normal row height, price and plant name on separate lines, and no clipped Extra money spent header. Same table layout applied to Commodity and Supplier.
+- Rebuilt Commodity chart from actual synthetic monthly index data, 24 points per family, Jan 2024 to Dec 2025: fine lines, y axis values, dashed base 100 line, quarterly month labels, peak markers, end labels, hover crosshair with exact values, month slider, legend toggles, and peak/latest summary cards.
+- Added commodity chart mapping tests for 24 points, base 100, latest values, peak values, month labels, axis ticks, and end label spacing.
+
 ## Next update candidates
 
 - CSV and Excel upload with validation.

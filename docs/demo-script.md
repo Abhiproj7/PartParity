@@ -75,3 +75,7 @@ Pages, cards, bars, and the Action Center detail panel move with short, subtle t
 - Do not promise ERP integration or automatic supplier email in the current POC. Briefs and evidence packs are drafts.
 - Workflow state saves in the browser only. Use Reset demo in the Action Center to start clean.
 - Keep language simple. Use examples before formulas.
+
+## Tooltip, table, and chart polish note
+
+Only one header info tip shows at a time. Hovering a neighbouring i icon replaces the previous tip, and Escape closes it. Plant, Commodity, and Supplier tables keep a wide sticky item column, with plant or category details on a separate muted line under the amount. On Commodity, hover the monthly index chart or use the Month slider to read exact Steel, Aluminium, Resin, and Copper values. Legend buttons show or hide a line. The chart uses synthetic monthly data, Jan 2024 = 100, not live market data.

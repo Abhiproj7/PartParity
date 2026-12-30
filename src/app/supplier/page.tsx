@@ -3,6 +3,7 @@ import { inr, numberIN } from "@/lib/format";
 import Link from "next/link";
 import { BarList, Eyebrow, PageHead, StatCard } from "@/components/ui";
 import { HeaderWithTip } from "@/components/info-tip";
+import tableStyles from "@/components/data-table.module.css";
 
 export default async function SupplierPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const params = await searchParams;
@@ -51,7 +52,7 @@ export default async function SupplierPage({ searchParams }: { searchParams: Pro
       </section>
       <section className="section">
         <div className="section-head"><div><Eyebrow>Supplier comparison</Eyebrow><h2>Quote price versus true cost</h2></div></div>
-        <div className="table-wrap">
+        <div className={tableStyles.wrap}>
           <table>
             <thead><tr><th>Part and supplier</th><th><HeaderWithTip label="Quantity bought" text="Quantity bought from this supplier in the last 12 months." /></th><th><HeaderWithTip label="Quote price" text="Price quoted or paid per piece before extra quality and freight cost." /></th><th><HeaderWithTip label="Extra cost per piece" text="Quality, rework, sorting, warranty, line stop, and premium freight cost spread per piece." /></th><th><HeaderWithTip label="Money recovered" text="Chargeback money recovered from the supplier, spread per piece." /></th><th><HeaderWithTip label="Real total cost" text="Quote price plus extra cost, minus money recovered." /></th><th><HeaderWithTip label="Cheapest warning" text="Shows if supplier position changes when real total cost is used instead of quote price." /></th><th><HeaderWithTip label="Money to review" text="Possible value versus the best real total cost option. It is not guaranteed savings." /></th></tr></thead>
             <tbody>
