@@ -1,0 +1,71 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #d8a06a;
+  border-radius: 999px;
+  background: #fff7ee;
+  color: #9a4a05;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  cursor: help;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #f58321;
+  color: white;
+  transform: translateY(-1px);
+  outline: 2px solid rgba(245, 131, 33, 0.35);
+  outline-offset: 2px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 230px;
+  padding: 10px 12px;
+  background: #262626;
+  color: #fff7ee;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+  box-shadow: 0 14px 34px rgba(22, 22, 22, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.wrap:hover .tip,
+.wrap:focus-within .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.header {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .tip {
+    transition: none;
+  }
+}

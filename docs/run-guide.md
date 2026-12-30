@@ -1,6 +1,6 @@
 # PartParity Run Guide
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Requirements
 
@@ -70,3 +70,5 @@ If dependencies look stale, remove node_modules and run npm install again. Do no
 ## Sharing docs
 
 Shareable documents are copied to a separate folder during handoff so Manoj can zip and share them without sending the full source code.
+
+Plant page check: open /plant for All plants distribution, then use the Plant filter to open one plant. Confirm the table changes to that plant price, fair target price, gap versus fair target, extra money spent, and status. Hover or tab to the small i icons to check plain language explanations.
