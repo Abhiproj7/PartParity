@@ -38,6 +38,16 @@
 - Evidence JSON explicitly separates selectedNextSteps and excludedNextSteps. CSV adds selected next steps count and list, with escaping for commas, quotes, and newlines.
 - Added output accuracy tests for partial selection, no selection, evidence outputs, CSV filtering and escaping, defaults, and saved state preservation.
 
+## 2026-12-30 UI motion polish
+
+- Subtle Ascentt themed motion across the dashboard: staggered page entrance, card hover lift with orange top accent, button hover and press transitions, animated navigation underline with active page state, and visible keyboard focus rings.
+- Hero has a slow diagonal line and warm gradient drift with an animated orange base line. Opportunity bars fill in sequence and the commodity chart line draws in.
+- Action Center rows ease in, lift on hover, and show a clearer selected state. The detail panel fades and slides when a different action is selected. Status messages, brief preview, checklist rows, ledger tiles, and form fields have soft transitions.
+- Sticky header is now fully solid white with a soft shadow and orange accent line, so page content no longer shows faintly behind it while scrolling.
+- Added data-scroll-behavior smooth to the root html element to resolve the Next.js smooth scroll warning.
+- All animation respects prefers-reduced-motion: entrance, drift, lift, and smooth scrolling are disabled for users who request reduced motion.
+- Small responsive and density polish for tablet and phone widths, including two column ledger on tablet and a capped scrollable action list on smaller screens.
+- No analytics, formulas, outputs, data, or dashboard pages changed. Data and Methodology remain docs only.
 
 ## Next update candidates
 
@@ -46,14 +56,3 @@
 - User roles and audit logs.
 - PostgreSQL and file storage.
 - Docker and deployment after POC approval.
-
-## 2026-12-30 plantwise filters and plain labels
-
-- Added Plant filter with All plants and each synthetic plant, working together with category filter through URL parameters.
-- Added plantwise distribution cards showing MRO spend, extra money spent above fair target, share of extra spend, items bought, items above fair target, and average extra percent.
-- Single plant view shows selected plant price, fair target price, cheapest and costliest plant prices, gap versus fair target, quantity, extra money spent, and plain status.
-- All plants view shows plant price chips for each item, with cheapest and costliest highlighted.
-- Renamed jargon labels to plain language: cheapest plant price, fair target price, costliest plant price, price gap, quantity bought in a year, and extra money spent.
-- Added hover and keyboard focus info tips plus a plain language glossary strip on Plant page. Commodity and Supplier table headers also use simpler labels with info tips.
-- Added analytics tests for plant distribution totals, selected plant filtering, gap, extra spend, and status.
-- Clean POC document is shared with a clear filename, PartParity-POC-Document-Share-Ready.pdf, with no reusable theme prompt appendix. Older 7 page downloads should be replaced.
