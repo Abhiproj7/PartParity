@@ -22,15 +22,15 @@ Open Commodity page. Show index chart first.
 
 Say: Commodity prices rose and then softened. The question is whether supplier part prices moved fairly in both directions.
 
-Pick the top flagged part. Explain fair price, actual price, gap percent, annual volume, and opportunity. Then click the next action panel to show the price correction action.
+Pick the top part to review. Explain fair price, price paid now, extra versus fair price, quantity bought in a year, and money to review. Then click the next action panel to show the price correction action.
 
 ### 3. Plant Parity
 
-Open Plant page. Show top dispersion item.
+Open Plant page with All plants selected. Show the plantwise distribution cards first, then pick one plant from the Plant filter.
 
-Say: The same MRO item is bought across plants. Benchmark is median plant average, so the comparison is fair and not based on one lucky low price.
+Say: The same MRO item is bought across plants. Fair target price is the middle plant price, so the comparison is fair and not based on one lucky low price.
 
-Explain lowest plant, benchmark, highest plant, and excess spend.
+Explain cheapest plant price, fair target price, costliest plant price, price gap, and extra money spent. Hover or focus the small i icons if anyone asks what a term means. In single plant view, show that plant price, gap versus fair target, quantity, extra money spent, and status.
 
 ### 4. Supplier Parity
 
