@@ -105,7 +105,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  min-width: 260px;
+  min-width: 248px;
+  max-width: 320px;
 }
 
 .chip {
@@ -135,11 +136,112 @@
   background: #fff1e4;
 }
 
+/* Plant comparison table.
+   Wide sticky item column, amount and plant name on separate lines, and a
+   clear horizontal scroll area so right hand headers are never clipped. */
 .tableWrap {
   overflow-x: auto;
   overflow-y: visible;
   background: white;
   border: 1px solid #e7dfd4;
+  scrollbar-width: thin;
+  scrollbar-color: #d8b98f transparent;
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 1240px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap th {
+  padding: 12px 14px;
+  background: #fff7ee;
+  color: #6b3a10;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  border-bottom: 2px solid #f58321;
+  overflow-wrap: break-word;
+}
+
+.tableWrap td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #f0e9df;
+  vertical-align: top;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.tableWrap tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.tableWrap tbody tr:hover {
+  background: #fffaf4;
+}
+
+.tableWrap tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableWrap th:first-child,
+.tableWrap td:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 244px;
+  width: 264px;
+  max-width: 264px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  box-shadow: 10px 0 14px -12px rgba(60, 35, 8, 0.35);
+}
+
+.tableWrap th:first-child {
+  z-index: 3;
+  background: #fff7ee;
+}
+
+.tableWrap td:first-child {
+  z-index: 2;
+  background: white;
+}
+
+.tableWrap tbody tr:hover td:first-child {
+  background: #fffaf4;
+}
+
+.tableWrap td:first-child strong {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.tableWrap td span {
+  display: block;
+  margin-top: 3px;
+  color: #68625c;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.tableWrap td div > span {
+  display: inline-flex;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.tableWrap td span:global(.pill) {
+  display: inline-block;
+  margin-top: 0;
+  white-space: nowrap;
 }
 
 @keyframes grow {
@@ -158,11 +260,23 @@
   .plantCard {
     grid-template-columns: 1fr;
   }
+
+  .tableWrap table {
+    min-width: 1100px;
+  }
+
+  .tableWrap th:first-child,
+  .tableWrap td:first-child {
+    min-width: 208px;
+    width: 220px;
+    max-width: 220px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .plantCard,
-  .barFill {
+  .barFill,
+  .tableWrap tbody tr {
     animation: none;
     transition: none;
   }

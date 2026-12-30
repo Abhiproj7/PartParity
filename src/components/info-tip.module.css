@@ -1,6 +1,7 @@
 .wrap {
   position: relative;
   display: inline-flex;
+  flex: none;
   margin-left: 6px;
   vertical-align: middle;
 }
@@ -22,7 +23,8 @@
 }
 
 .button:hover,
-.button:focus-visible {
+.button:focus-visible,
+.buttonActive {
   background: #f58321;
   color: white;
   transform: translateY(-1px);
@@ -30,42 +32,71 @@
   outline-offset: 2px;
 }
 
+/* Fixed positioning keeps the tip clear of table overflow clipping.
+   Left and top are set inline from the button position and clamped to the
+   viewport, so the text always wraps inside a readable box. */
 .tip {
-  position: absolute;
-  z-index: 40;
-  top: calc(100% + 8px);
-  left: 50%;
-  width: 230px;
-  padding: 10px 12px;
+  position: fixed;
+  z-index: 200;
+  width: min(264px, calc(100vw - 24px));
+  padding: 11px 13px;
   background: #262626;
   color: #fff7ee;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 550;
   letter-spacing: normal;
-  line-height: 1.5;
+  line-height: 1.55;
+  text-align: left;
   text-transform: none;
-  box-shadow: 0 14px 34px rgba(22, 22, 22, 0.22);
-  opacity: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  box-shadow: 0 16px 38px rgba(22, 22, 22, 0.28);
   pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transform: translate(-50%, 0);
+  animation: tip-in 160ms ease both;
 }
 
-.wrap:hover .tip,
-.wrap:focus-within .tip {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.tip strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #ffb26b;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tipAbove {
+  transform: translate(-50%, -100%);
+  animation-name: tip-in-above;
+}
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes tip-in-above {
+  from { opacity: 0; transform: translate(-50%, calc(-100% - 4px)); }
+  to { opacity: 1; transform: translate(-50%, -100%); }
 }
 
 .header {
   display: inline-flex;
   align-items: center;
-  white-space: nowrap;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.headerLabel {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
   .tip {
+    animation: none;
     transition: none;
   }
 }
